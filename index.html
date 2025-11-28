@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STAR Coach Immobilier - Entraînement au questionnement</title>
+    <meta name="description" content="Application d'entraînement pour structurer vos réponses d'entretien immobilier avec la méthode STAR">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .example-box {
+            display: none;
+            animation: slideDown 0.3s ease-out;
+        }
+        
+        .example-box.show {
+            display: block;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Page d'accueil -->
+    <div id="home-page" class="container mx-auto px-4 py-8">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">STAR Coach Immobilier</h1>
+            <p class="text-xl text-gray-600 mb-8">Améliorez vos réponses d'entretien grâce à la méthode STAR</p>
+            
+            <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-6">La méthode STAR</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="text-4xl mb-3">🧩</div>
+                        <h3 class="font-bold text-blue-600 text-lg">S = Situation</h3>
+                        <p class="text-gray-600 text-sm">Décrivez le contexte</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl mb-3">🎯</div>
+                        <h3 class="font-bold text-green-600 text-lg">T = Tâche</h3>
+                        <p class="text-gray-600 text-sm">Définissez votre mission</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl mb-3">⚙️</div>
+                        <h3 class="font-bold text-purple-600 text-lg">A = Action</h3>
+                        <p class="text-gray-600 text-sm">Expliquez vos actions</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl mb-3">⭐</div>
+                        <h3 class="font-bold text-yellow-600 text-lg">R = Résultat</h3>
+                        <p class="text-gray-600 text-sm">Présentez les résultats</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-blue-50 border-l-4 border-blue-400 p-6 mb-8">
+                <p class="text-lg font-medium text-blue-800">
+                    💡 Répondez de façon instinctive : il n'y a pas de mauvaise réponse.
+                </p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button onclick="showFormPage()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-8 rounded-lg text-lg transition duration-300 shadow-lg">
+                    ✨ Commencer
+                </button>
+                <button onclick="showLibraryPage()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-4 px-8 rounded-lg text-lg transition duration-300 shadow-lg">
+                    📚 Bibliothèque d'exemples
+                </button>
+                <button onclick="showHistoryPage()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-lg text-lg transition duration-300 shadow-lg">
+                    📝 Mes réponses
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Formulaire STAR -->
+    <div id="form-page" class="container mx-auto px-4 py-8" style="display: none;">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">Formulaire STAR</h1>
+                <p class="text-gray-600">Complétez chaque section pour structurer votre réponse</p>
+            </div>
+            
+            <form id="star-form" class="space-y-8">
+                <!-- Situation -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <span class="text-3xl mr-3">🧩</span>
+                        <h2 class="text-xl font-bold text-blue-600">Situation</h2>
+                    </div>
+                    <textarea id="situation" class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" rows="4" placeholder="Décrivez la situation..."></textarea>
+                    <div class="flex flex-wrap gap-3 mt-4">
+                        <button type="button" onclick="showExample('situation')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm transition duration-300">
+                            💡 Voir un exemple
+                        </button>
+                        <button type="button" onclick="showMultipleExamples('situation')" class="bg-blue-100 hover:bg-blue-200 text-blue-700 px-4 py-2 rounded-lg text-sm transition duration-300">
+                            🎲 Exemple aléatoire
+                        </button>
+                        <button type="button" onclick="insertTemplate('situation')" class="bg-green-100 hover:bg-green-200 text-green-700 px-4 py-2 rounded-lg text-sm transition duration-300">
+                            📝 Modèle de phrase
+                        </button>
+                        <button type="button" onclick="showTips('situation')" class="bg-yellow-100 hover:bg-yellow-200 text-yellow-700 px-4 py-2 rounded-lg text-sm transition duration-300">
+                            💭 Conseils
+                        </button>
+                    </div>
+                    <div id="situation-example" class="example-box mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <p class="text-blue-800"><strong>Exemple :</strong> Dans mon ancienne agence, un propriétaire hésitait à signer un mandat exclusif après une estimation réalisée.</p>
+                    </div>
+                    <div id="situation-tips" class="example-box mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <h4 class="font-bold text-yellow-800 mb-2">💭 Conseils pour la Situation :</h4>
+                        <ul class="text-yellow-700 text-sm space-y-1">
+                            <li>• Soyez précis sur le contexte (lieu, moment, personnes impliquées)</li>
+                            <li>• Mentionnez les enjeux ou défis de la situation</li>
+                            <li>• Restez factuel et objectif</li>
+                            <li>• Donnez suffisamment de détails pour que l'interlocuteur comprenne</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Tâche -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <span class="text-3xl mr-3">🎯</span>
+                        <h2 class="text-xl font-bold text-green-600">Tâche</h2>
+                    </div>
+                    <textarea id="tache" class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" rows="4" placeholder="Définissez votre mission..."></textarea>
+                    <div class="flex flex-wrap gap-3 mt-4">
+                        <button type="button" onclick="showExample('tache')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm transition duration-300">
+                            💡 Voir un exemple
+                        </button>
+                        <button type="button" onclick="showMultipleExamples('tache')" class="bg-blue-100 hover:bg-blue-200 text-blue-700 px-4 py-2 rounded-lg text-sm transition duration-300">
+                            🎲 Exemple aléatoire
+                        </button>
+                        <button type="button" onclick="insertTemplate('tache')" class="bg-green-100 hover:bg-green-200 text-green-700 px-4 py-2 rounded-lg text-sm transition duration-300">
+                            📝 Modèle de phrase
+                        </button>
+                        <button type="button" onclick="showTips('tache')" class="bg-yellow-100 hover:bg-yellow-200 text-yellow-700 px-4 py-2 rounded-lg text-sm transition duration-300">
+                            💭 Conseils
+                        </button>
+                    </div>
+                    <div id="tache-example" class="example-box mt-4 p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <p class="text-green-800"><strong>Exemple :</strong> Ma mission était de comprendre ses freins et de sécuriser la signature du mandat.</p>
+                    </div>
+                    <div id="tache-tips" class="example-box mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <h4 class="font-bold text-yellow-800 mb-2">💭 Conseils pour la Tâche :</h4>
+                        <ul class="text-yellow-700 text-sm space-y-1">
+                            <li>• Définissez clairement votre rôle et vos responsabilités</li>
+                            <li>• Mentionnez les objectifs à atteindre</li>
+                            <li>• Précisez les contraintes ou délais</li>
+                            <li>• Montrez que vous comprenez les enjeux</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <span class="text-3xl mr-3">⚙️</span>
+                        <h2 class="text-xl font-bold text-purple-600">Actions</h2>
+                    </div>
+                    <textarea id="actions" class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" rows="4" placeholder="Expliquez vos actions..."></textarea>
+                    <div class="flex flex-wrap gap-3 mt-4">
+                        <button type="button" onclick="showExample('actions')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm transition duration-300">
+                            💡 Voir un exemple
+                        </button>
+                        <button type="button" onclick="showMultipleExamples('actions')" class="bg-blue-100 hover:bg-blue-200 text-blue-700 px-4 py-2 rounded-lg text-sm transition duration-300">
+                            🎲 Exemple aléatoire
+                        </button>
+                        <button type="button" onclick="insertTemplate('actions')" class="bg-green-100 hover:bg-green-200 text-green-700 px-4 py-2 rounded-lg text-sm transition duration-300">
+                            📝 Modèle de phrase
+                        </button>
+                        <button type="button" onclick="showTips('actions')" class="bg-yellow-100 hover:bg-yellow-200 text-yellow-700 px-4 py-2 rounded-lg text-sm transition duration-300">
+                            💭 Conseils
+                        </button>
+                    </div>
+                    <div id="actions-example" class="example-box mt-4 p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                        <p class="text-purple-800"><strong>Exemple :</strong> J'ai repris point par point son estimation, comparé avec les biens du secteur et présenté une stratégie de commercialisation détaillée.</p>
+                    </div>
+                    <div id="actions-tips" class="example-box mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <h4 class="font-bold text-yellow-800 mb-2">💭 Conseils pour les Actions :</h4>
+                        <ul class="text-yellow-700 text-sm space-y-1">
+                            <li>• Décrivez vos actions de manière chronologique</li>
+                            <li>• Utilisez des verbes d'action précis</li>
+                            <li>• Montrez votre initiative et votre proactivité</li>
+                            <li>• Mentionnez les outils ou méthodes utilisés</li>
+                            <li>• Expliquez votre raisonnement</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Résultat -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <span class="text-3xl mr-3">⭐</span>
+                        <h2 class="text-xl font-bold text-yellow-600">Résultat</h2>
+                    </div>
+                    <textarea id="resultat" class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent" rows="4" placeholder="Présentez les résultats..."></textarea>
+                    <div class="flex flex-wrap gap-3 mt-4">
+                        <button type="button" onclick="showExample('resultat')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm transition duration-300">
+                            💡 Voir un exemple
+                        </button>
+                        <button type="button" onclick="showMultipleExamples('resultat')" class="bg-blue-100 hover:bg-blue-200 text-blue-700 px-4 py-2 rounded-lg text-sm transition duration-300">
+                            🎲 Exemple aléatoire
+                        </button>
+                        <button type="button" onclick="insertTemplate('resultat')" class="bg-green-100 hover:bg-green-200 text-green-700 px-4 py-2 rounded-lg text-sm transition duration-300">
+                            📝 Modèle de phrase
+                        </button>
+                        <button type="button" onclick="showTips('resultat')" class="bg-yellow-100 hover:bg-yellow-200 text-yellow-700 px-4 py-2 rounded-lg text-sm transition duration-300">
+                            💭 Conseils
+                        </button>
+                    </div>
+                    <div id="resultat-example" class="example-box mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <p class="text-yellow-800"><strong>Exemple :</strong> Le client a signé le mandat exclusif et nous avons vendu le bien en moins de 15 jours.</p>
+                    </div>
+                    <div id="resultat-tips" class="example-box mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <h4 class="font-bold text-yellow-800 mb-2">💭 Conseils pour le Résultat :</h4>
+                        <ul class="text-yellow-700 text-sm space-y-1">
+                            <li>• Quantifiez vos résultats quand c'est possible</li>
+                            <li>• Mentionnez l'impact positif sur l'entreprise/client</li>
+                            <li>• Soyez spécifique et mesurable</li>
+                            <li>• N'hésitez pas à mentionner les retours positifs</li>
+                            <li>• Montrez la valeur ajoutée de vos actions</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="text-center space-x-4">
+                    <button type="button" onclick="showHomePage()" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+                        Retour
+                    </button>
+                    <button type="button" onclick="generateResult()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+                        Générer ma réponse STAR
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Page Résultat -->
+    <div id="result-page" class="container mx-auto px-4 py-8" style="display: none;">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">Votre réponse STAR structurée</h1>
+                <p class="text-gray-600">Voici votre réponse formatée selon la méthode STAR</p>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+                <div id="result-content" class="space-y-6">
+                    <!-- Le contenu sera généré par JavaScript -->
+                </div>
+            </div>
+            
+            <div class="text-center space-x-4">
+                <button onclick="copyToClipboard()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+                    📋 Copier la réponse
+                </button>
+                <button onclick="saveResponse()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+                    💾 Sauvegarder
+                </button>
+                <button onclick="showHomePage()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+                    🔄 Recommencer
+                </button>
+            </div>
+            
+            <div id="copy-notification" class="fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg" style="display: none;">
+                ✅ Réponse copiée dans le presse-papier !
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Bibliothèque d'exemples -->
+    <div id="library-page" class="container mx-auto px-4 py-8" style="display: none;">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">📚 Bibliothèque d'exemples immobiliers</h1>
+                <p class="text-gray-600">Découvrez des exemples STAR par secteur d'activité</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <div class="text-center mb-4">
+                        <div class="text-4xl mb-3">🏠</div>
+                        <h3 class="text-xl font-bold text-blue-600">Vente Immobilière</h3>
+                    </div>
+                    <button onclick="showExampleCategory('vente')" class="w-full bg-blue-100 hover:bg-blue-200 text-blue-700 py-2 px-4 rounded-lg transition duration-300">
+                        Voir les exemples
+                    </button>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <div class="text-center mb-4">
+                        <div class="text-4xl mb-3">🔑</div>
+                        <h3 class="text-xl font-bold text-green-600">Location</h3>
+                    </div>
+                    <button onclick="showExampleCategory('location')" class="w-full bg-green-100 hover:bg-green-200 text-green-700 py-2 px-4 rounded-lg transition duration-300">
+                        Voir les exemples
+                    </button>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <div class="text-center mb-4">
+                        <div class="text-4xl mb-3">🤝</div>
+                        <h3 class="text-xl font-bold text-purple-600">Négociation</h3>
+                    </div>
+                    <button onclick="showExampleCategory('negociation')" class="w-full bg-purple-100 hover:bg-purple-200 text-purple-700 py-2 px-4 rounded-lg transition duration-300">
+                        Voir les exemples
+                    </button>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <div class="text-center mb-4">
+                        <div class="text-4xl mb-3">📞</div>
+                        <h3 class="text-xl font-bold text-orange-600">Prospection</h3>
+                    </div>
+                    <button onclick="showExampleCategory('prospection')" class="w-full bg-orange-100 hover:bg-orange-200 text-orange-700 py-2 px-4 rounded-lg transition duration-300">
+                        Voir les exemples
+                    </button>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <div class="text-center mb-4">
+                        <div class="text-4xl mb-3">🏢</div>
+                        <h3 class="text-xl font-bold text-red-600">Gestion Locative</h3>
+                    </div>
+                    <button onclick="showExampleCategory('gestion')" class="w-full bg-red-100 hover:bg-red-200 text-red-700 py-2 px-4 rounded-lg transition duration-300">
+                        Voir les exemples
+                    </button>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <div class="text-center mb-4">
+                        <div class="text-4xl mb-3">⚖️</div>
+                        <h3 class="text-xl font-bold text-indigo-600">Gestion de Conflits</h3>
+                    </div>
+                    <button onclick="showExampleCategory('conflits')" class="w-full bg-indigo-100 hover:bg-indigo-200 text-indigo-700 py-2 px-4 rounded-lg transition duration-300">
+                        Voir les exemples
+                    </button>
+                </div>
+            </div>
+            
+            <div id="example-details" class="bg-white rounded-lg shadow-lg p-8 mb-8" style="display: none;">
+                <div id="example-content">
+                    <!-- Le contenu sera généré par JavaScript -->
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button onclick="showHomePage()" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+                    🏠 Retour à l'accueil
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Historique -->
+    <div id="history-page" class="container mx-auto px-4 py-8" style="display: none;">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">📝 Mes réponses STAR</h1>
+                <p class="text-gray-600">Retrouvez vos réponses précédentes</p>
+            </div>
+            
+            <div id="history-content" class="space-y-6">
+                <!-- Le contenu sera généré par JavaScript -->
+            </div>
+            
+            <div class="text-center mt-8">
+                <button onclick="showHomePage()" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+                    🏠 Retour à l'accueil
+                </button>
+                <button onclick="clearHistory()" class="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-6 rounded-lg transition duration-300 ml-4">
+                    🗑️ Vider l'historique
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let currentData = {
+            situation: '',
+            tache: '',
+            actions: '',
+            resultat: ''
+        };
+
+        // Base de données d'exemples par catégorie
+        const exampleDatabase = {
+            vente: {
+                situation: [
+                    "Dans mon ancienne agence, un propriétaire hésitait à signer un mandat exclusif après une estimation réalisée.",
+                    "Un couple de primo-accédants visitait un bien depuis 3 mois sans se décider, malgré un coup de cœur évident.",
+                    "Un investisseur souhaitait acheter un immeuble de rapport mais trouvait le prix trop élevé par rapport au rendement."
+                ],
+                tache: [
+                    "Ma mission était de comprendre ses freins et de sécuriser la signature du mandat.",
+                    "Mon objectif était de les accompagner dans leur prise de décision et finaliser la vente.",
+                    "Je devais démontrer la rentabilité de l'investissement et négocier les conditions."
+                ],
+                actions: [
+                    "J'ai repris point par point son estimation, comparé avec les biens du secteur et présenté une stratégie de commercialisation détaillée.",
+                    "J'ai organisé une seconde visite avec simulation de financement, puis négocié avec le vendeur pour obtenir des travaux.",
+                    "J'ai réalisé une étude de marché complète, calculé le rendement réel et proposé un échéancier de paiement."
+                ],
+                resultat: [
+                    "Le client a signé le mandat exclusif et nous avons vendu le bien en moins de 15 jours.",
+                    "Le couple a signé le compromis de vente avec 5000€ de travaux pris en charge par le vendeur.",
+                    "L'investisseur a accepté l'achat avec un rendement de 6,2% et un paiement échelonné sur 6 mois."
+                ]
+            },
+            location: {
+                situation: [
+                    "Un propriétaire avait des difficultés à louer son appartement depuis 4 mois malgré un bon emplacement.",
+                    "Une locataire se plaignait de nuisances sonores et menaçait de partir avant la fin du bail.",
+                    "Un propriétaire souhaitait augmenter le loyer de 15% lors du renouvellement de bail."
+                ],
+                tache: [
+                    "Je devais identifier les freins à la location et proposer des solutions efficaces.",
+                    "Mon rôle était de médier entre les parties et trouver une solution satisfaisante.",
+                    "Je devais justifier l'augmentation et négocier avec le locataire."
+                ],
+                actions: [
+                    "J'ai refait les photos, ajusté le prix de 50€, et ciblé la communication sur les jeunes actifs.",
+                    "J'ai organisé une visite avec un expert acoustique et négocié des travaux d'isolation avec le propriétaire.",
+                    "J'ai préparé un dossier comparatif des loyers du quartier et proposé une augmentation progressive sur 2 ans."
+                ],
+                resultat: [
+                    "L'appartement a été loué en 2 semaines avec 3 candidatures qualifiées.",
+                    "La locataire a accepté de rester avec 2000€ de travaux d'isolation pris en charge.",
+                    "Le locataire a accepté une augmentation de 8% étalée sur 18 mois."
+                ]
+            },
+            negociation: {
+                situation: [
+                    "Lors d'une vente, l'acquéreur et le vendeur avaient 25 000€ d'écart sur le prix final.",
+                    "Un propriétaire refusait catégoriquement de baisser son prix malgré 6 mois sans visite.",
+                    "Deux acquéreurs se disputaient le même bien avec des offres similaires."
+                ],
+                tache: [
+                    "Je devais rapprocher les parties et trouver un terrain d'entente acceptable.",
+                    "Mon objectif était de le convaincre d'ajuster son prix pour relancer les visites.",
+                    "Je devais départager les offres de manière équitable et transparente."
+                ],
+                actions: [
+                    "J'ai proposé un partage des frais de notaire et une prise en charge partielle des travaux urgents.",
+                    "J'ai présenté une analyse de marché actualisée et proposé une baisse progressive avec clause de révision.",
+                    "J'ai organisé une enchère transparente avec conditions identiques et délai de réflexion."
+                ],
+                resultat: [
+                    "La vente s'est conclue avec 15 000€ d'écart comblé par des concessions mutuelles.",
+                    "Le propriétaire a accepté une baisse de 8% et nous avons eu 12 visites en 3 semaines.",
+                    "L'acquéreur le plus motivé a remporté avec une offre supérieure de 3% et signature immédiate."
+                ]
+            },
+            prospection: {
+                situation: [
+                    "Notre secteur manquait de biens à vendre et la concurrence était très active.",
+                    "Un quartier résidentiel n'avait pas été prospecté depuis 2 ans par notre agence.",
+                    "Plusieurs propriétaires du secteur avaient eu de mauvaises expériences avec des agents."
+                ],
+                tache: [
+                    "Je devais développer un portefeuille de mandats exclusifs dans ce secteur tendu.",
+                    "Mon objectif était d'établir une présence commerciale et décrocher des mandats.",
+                    "Je devais restaurer la confiance et démontrer notre professionnalisme."
+                ],
+                actions: [
+                    "J'ai organisé des portes ouvertes, créé une newsletter locale et développé un réseau de prescripteurs.",
+                    "J'ai fait du porte-à-porte ciblé, distribué des plaquettes personnalisées et organisé des réunions d'information.",
+                    "J'ai mis en place un service après-vente renforcé et collecté des témoignages clients satisfaits."
+                ],
+                resultat: [
+                    "J'ai obtenu 8 nouveaux mandats exclusifs en 3 mois avec un prix moyen supérieur de 5%.",
+                    "15 propriétaires ont manifesté leur intérêt et 5 mandats ont été signés dans le mois.",
+                    "La réputation de l'agence s'est améliorée avec 12 nouveaux mandats et 95% de satisfaction client."
+                ]
+            },
+            gestion: {
+                situation: [
+                    "Un immeuble de 20 lots avait des charges très élevées et les copropriétaires étaient mécontents.",
+                    "Une copropriété avait des impayés récurrents et des difficultés de trésorerie.",
+                    "Un syndic précédent avait mal géré les travaux et laissé plusieurs litiges en cours."
+                ],
+                tache: [
+                    "Je devais analyser les charges et proposer des solutions d'optimisation.",
+                    "Mon rôle était de rétablir l'équilibre financier et récupérer les impayés.",
+                    "Je devais reprendre les dossiers en cours et restaurer la confiance des copropriétaires."
+                ],
+                actions: [
+                    "J'ai audité tous les contrats, renégocié avec les prestataires et proposé des travaux d'économie d'énergie.",
+                    "J'ai mis en place un plan de recouvrement, négocié des échéanciers et amélioré le suivi comptable.",
+                    "J'ai fait un audit complet, régularisé les litiges et instauré une communication mensuelle transparente."
+                ],
+                resultat: [
+                    "Les charges ont diminué de 18% en un an et la satisfaction des copropriétaires est passée à 90%.",
+                    "Les impayés ont été réduits de 70% et la trésorerie est redevenue positive en 6 mois.",
+                    "Tous les litiges ont été résolus et 95% des copropriétaires ont renouvelé leur confiance."
+                ]
+            },
+            conflits: {
+                situation: [
+                    "Un locataire refusait de payer ses charges en prétextant des malfaçons dans l'immeuble.",
+                    "Deux copropriétaires étaient en conflit ouvert concernant des travaux de rénovation.",
+                    "Un propriétaire accusait l'agence d'avoir mal estimé son bien après 8 mois sans vente."
+                ],
+                tache: [
+                    "Je devais résoudre le conflit tout en préservant les intérêts du propriétaire.",
+                    "Mon objectif était de trouver un compromis et faire avancer le projet de travaux.",
+                    "Je devais analyser la situation et proposer des solutions pour débloquer la vente."
+                ],
+                actions: [
+                    "J'ai organisé une expertise contradictoire, négocié un échéancier de paiement et supervisé les réparations.",
+                    "J'ai animé une réunion de médiation, fait appel à un expert technique et proposé un vote à bulletin secret.",
+                    "J'ai refait une estimation actualisée, ajusté la stratégie marketing et proposé un nouveau prix."
+                ],
+                resultat: [
+                    "Le locataire a repris ses paiements et les travaux ont été réalisés sans autre incident.",
+                    "Les travaux ont été votés à l'unanimité avec un budget révisé et un planning accepté par tous.",
+                    "Le bien s'est vendu en 3 semaines au nouveau prix avec un acquéreur très motivé."
+                ]
+            }
+        };
+
+        // Templates de phrases
+        const templates = {
+            situation: "La situation était la suivante : ",
+            tache: "Ma responsabilité principale était de ",
+            actions: "Pour atteindre l'objectif, j'ai entrepris les actions suivantes : ",
+            resultat: "Grâce à ces actions, le résultat a été le suivant : "
+        };
+
+        // Navigation entre les pages
+        function showHomePage() {
+            document.getElementById('home-page').style.display = 'block';
+            document.getElementById('form-page').style.display = 'none';
+            document.getElementById('result-page').style.display = 'none';
+            document.getElementById('library-page').style.display = 'none';
+            document.getElementById('history-page').style.display = 'none';
+            clearForm();
+        }
+
+        function showLibraryPage() {
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('form-page').style.display = 'none';
+            document.getElementById('result-page').style.display = 'none';
+            document.getElementById('library-page').style.display = 'block';
+            document.getElementById('history-page').style.display = 'none';
+        }
+
+        function showHistoryPage() {
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('form-page').style.display = 'none';
+            document.getElementById('result-page').style.display = 'none';
+            document.getElementById('library-page').style.display = 'none';
+            document.getElementById('history-page').style.display = 'block';
+            loadHistory();
+        }
+
+        function showFormPage() {
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('form-page').style.display = 'block';
+            document.getElementById('result-page').style.display = 'none';
+            document.getElementById('library-page').style.display = 'none';
+            document.getElementById('history-page').style.display = 'none';
+        }
+
+        function showResultPage() {
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('form-page').style.display = 'none';
+            document.getElementById('result-page').style.display = 'block';
+            document.getElementById('library-page').style.display = 'none';
+            document.getElementById('history-page').style.display = 'none';
+        }
+
+        // Afficher/masquer les exemples
+        function showExample(section) {
+            const exampleDiv = document.getElementById(section + '-example');
+            if (exampleDiv.classList.contains('show')) {
+                exampleDiv.classList.remove('show');
+            } else {
+                // Masquer tous les autres exemples
+                document.querySelectorAll('.example-box').forEach(box => {
+                    box.classList.remove('show');
+                });
+                // Afficher l'exemple demandé
+                exampleDiv.classList.add('show');
+            }
+        }
+
+        // Afficher des exemples multiples aléatoires
+        function showMultipleExamples(section) {
+            const categories = Object.keys(exampleDatabase);
+            const randomCategory = categories[Math.floor(Math.random() * categories.length)];
+            const examples = exampleDatabase[randomCategory][section];
+            const randomExample = examples[Math.floor(Math.random() * examples.length)];
+            
+            const exampleDiv = document.getElementById(section + '-example');
+            const categoryNames = {
+                vente: 'Vente',
+                location: 'Location', 
+                negociation: 'Négociation',
+                prospection: 'Prospection',
+                gestion: 'Gestion Locative',
+                conflits: 'Gestion de Conflits'
+            };
+            
+            exampleDiv.innerHTML = `<p class="text-blue-800"><strong>Exemple ${categoryNames[randomCategory]} :</strong> ${randomExample}</p>`;
+            
+            // Masquer tous les autres exemples
+            document.querySelectorAll('.example-box').forEach(box => {
+                box.classList.remove('show');
+            });
+            // Afficher l'exemple demandé
+            exampleDiv.classList.add('show');
+        }
+
+        // Afficher les conseils
+        function showTips(section) {
+            const tipsDiv = document.getElementById(section + '-tips');
+            if (tipsDiv.classList.contains('show')) {
+                tipsDiv.classList.remove('show');
+            } else {
+                // Masquer tous les autres exemples
+                document.querySelectorAll('.example-box').forEach(box => {
+                    box.classList.remove('show');
+                });
+                // Afficher les conseils demandés
+                tipsDiv.classList.add('show');
+            }
+        }
+
+        // Afficher les exemples par catégorie
+        function showExampleCategory(category) {
+            const categoryNames = {
+                vente: 'Vente Immobilière',
+                location: 'Location', 
+                negociation: 'Négociation',
+                prospection: 'Prospection',
+                gestion: 'Gestion Locative',
+                conflits: 'Gestion de Conflits'
+            };
+            
+            const examples = exampleDatabase[category];
+            const exampleContent = document.getElementById('example-content');
+            
+            let html = `<h2 class="text-2xl font-bold text-gray-800 mb-6">📋 Exemples : ${categoryNames[category]}</h2>`;
+            
+            for (let i = 0; i < examples.situation.length; i++) {
+                html += `
+                    <div class="bg-gray-50 rounded-lg p-6 mb-6 border-l-4 border-blue-500">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4">Exemple ${i + 1}</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <span class="text-2xl mr-3">🧩</span>
+                                <div>
+                                    <h4 class="font-bold text-blue-600 mb-1">Situation</h4>
+                                    <p class="text-gray-700">${examples.situation[i]}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <span class="text-2xl mr-3">🎯</span>
+                                <div>
+                                    <h4 class="font-bold text-green-600 mb-1">Tâche</h4>
+                                    <p class="text-gray-700">${examples.tache[i]}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <span class="text-2xl mr-3">⚙️</span>
+                                <div>
+                                    <h4 class="font-bold text-purple-600 mb-1">Actions</h4>
+                                    <p class="text-gray-700">${examples.actions[i]}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <span class="text-2xl mr-3">⭐</span>
+                                <div>
+                                    <h4 class="font-bold text-yellow-600 mb-1">Résultat</h4>
+                                    <p class="text-gray-700">${examples.resultat[i]}</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button onclick="useAsTemplate('${category}', ${i})" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm transition duration-300">
+                            📝 Utiliser comme modèle
+                        </button>
+                    </div>
+                `;
+            }
+            
+            exampleContent.innerHTML = html;
+            document.getElementById('example-details').style.display = 'block';
+        }
+
+        // Utiliser un exemple comme modèle
+        function useAsTemplate(category, index) {
+            const examples = exampleDatabase[category];
+            
+            document.getElementById('situation').value = examples.situation[index];
+            document.getElementById('tache').value = examples.tache[index];
+            document.getElementById('actions').value = examples.actions[index];
+            document.getElementById('resultat').value = examples.resultat[index];
+            
+            showFormPage();
+            
+            // Notification
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-blue-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+            notification.innerHTML = '✅ Exemple chargé dans le formulaire !';
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 3000);
+        }
+
+        // Insérer un modèle de phrase
+        function insertTemplate(section) {
+            const textarea = document.getElementById(section);
+            const template = templates[section];
+            
+            if (textarea.value.trim() === '') {
+                textarea.value = template;
+            } else {
+                textarea.value = template + textarea.value;
+            }
+            
+            textarea.focus();
+            textarea.setSelectionRange(template.length, template.length);
+        }
+
+        // Générer le résultat
+        function generateResult() {
+            // Récupérer les données du formulaire
+            currentData.situation = document.getElementById('situation').value.trim();
+            currentData.tache = document.getElementById('tache').value.trim();
+            currentData.actions = document.getElementById('actions').value.trim();
+            currentData.resultat = document.getElementById('resultat').value.trim();
+
+            // Vérifier que tous les champs sont remplis
+            if (!currentData.situation || !currentData.tache || !currentData.actions || !currentData.resultat) {
+                alert('Veuillez remplir tous les champs avant de générer votre réponse STAR.');
+                return;
+            }
+
+            // Générer le contenu du résultat
+            const resultContent = document.getElementById('result-content');
+            resultContent.innerHTML = `
+                <div class="border-l-4 border-blue-500 pl-6 mb-6">
+                    <div class="flex items-center mb-3">
+                        <span class="text-2xl mr-3">🧩</span>
+                        <h3 class="text-lg font-bold text-blue-600">Situation</h3>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">${currentData.situation}</p>
+                </div>
+                
+                <div class="border-l-4 border-green-500 pl-6 mb-6">
+                    <div class="flex items-center mb-3">
+                        <span class="text-2xl mr-3">🎯</span>
+                        <h3 class="text-lg font-bold text-green-600">Tâche</h3>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">${currentData.tache}</p>
+                </div>
+                
+                <div class="border-l-4 border-purple-500 pl-6 mb-6">
+                    <div class="flex items-center mb-3">
+                        <span class="text-2xl mr-3">⚙️</span>
+                        <h3 class="text-lg font-bold text-purple-600">Actions</h3>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">${currentData.actions}</p>
+                </div>
+                
+                <div class="border-l-4 border-yellow-500 pl-6">
+                    <div class="flex items-center mb-3">
+                        <span class="text-2xl mr-3">⭐</span>
+                        <h3 class="text-lg font-bold text-yellow-600">Résultat</h3>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">${currentData.resultat}</p>
+                </div>
+            `;
+
+            showResultPage();
+        }
+
+        // Sauvegarder la réponse
+        function saveResponse() {
+            const timestamp = new Date().toLocaleString('fr-FR');
+            const response = {
+                id: Date.now(),
+                timestamp: timestamp,
+                situation: currentData.situation,
+                tache: currentData.tache,
+                actions: currentData.actions,
+                resultat: currentData.resultat
+            };
+            
+            // Récupérer l'historique existant
+            let history = JSON.parse(localStorage.getItem('starHistory') || '[]');
+            
+            // Ajouter la nouvelle réponse
+            history.unshift(response);
+            
+            // Limiter à 20 réponses maximum
+            if (history.length > 20) {
+                history = history.slice(0, 20);
+            }
+            
+            // Sauvegarder
+            localStorage.setItem('starHistory', JSON.stringify(history));
+            
+            // Notification
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+            notification.innerHTML = '💾 Réponse sauvegardée !';
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 3000);
+        }
+
+        // Charger l'historique
+        function loadHistory() {
+            const history = JSON.parse(localStorage.getItem('starHistory') || '[]');
+            const historyContent = document.getElementById('history-content');
+            
+            if (history.length === 0) {
+                historyContent.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="text-6xl mb-4">📝</div>
+                        <h3 class="text-xl font-bold text-gray-600 mb-2">Aucune réponse sauvegardée</h3>
+                        <p class="text-gray-500">Vos réponses STAR apparaîtront ici après sauvegarde</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            history.forEach((response, index) => {
+                html += `
+                    <div class="bg-white rounded-lg shadow-lg p-6 border-l-4 border-blue-500">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-bold text-gray-800">Réponse #${history.length - index}</h3>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm text-gray-500">${response.timestamp}</span>
+                                <button onclick="deleteResponse(${response.id})" class="text-red-500 hover:text-red-700 text-sm">
+                                    🗑️
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <div class="flex items-start">
+                                <span class="text-xl mr-2">🧩</span>
+                                <div>
+                                    <h4 class="font-semibold text-blue-600 text-sm">Situation</h4>
+                                    <p class="text-gray-700 text-sm">${response.situation.substring(0, 150)}${response.situation.length > 150 ? '...' : ''}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <span class="text-xl mr-2">🎯</span>
+                                <div>
+                                    <h4 class="font-semibold text-green-600 text-sm">Tâche</h4>
+                                    <p class="text-gray-700 text-sm">${response.tache.substring(0, 150)}${response.tache.length > 150 ? '...' : ''}</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-2 mt-4">
+                            <button onclick="loadResponse(${response.id})" class="bg-blue-100 hover:bg-blue-200 text-blue-700 px-3 py-1 rounded text-sm transition duration-300">
+                                📝 Modifier
+                            </button>
+                            <button onclick="copyResponse(${response.id})" class="bg-green-100 hover:bg-green-200 text-green-700 px-3 py-1 rounded text-sm transition duration-300">
+                                📋 Copier
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            historyContent.innerHTML = html;
+        }
+
+        // Supprimer une réponse
+        function deleteResponse(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette réponse ?')) {
+                let history = JSON.parse(localStorage.getItem('starHistory') || '[]');
+                history = history.filter(response => response.id !== id);
+                localStorage.setItem('starHistory', JSON.stringify(history));
+                loadHistory();
+            }
+        }
+
+        // Charger une réponse pour modification
+        function loadResponse(id) {
+            const history = JSON.parse(localStorage.getItem('starHistory') || '[]');
+            const response = history.find(r => r.id === id);
+            
+            if (response) {
+                document.getElementById('situation').value = response.situation;
+                document.getElementById('tache').value = response.tache;
+                document.getElementById('actions').value = response.actions;
+                document.getElementById('resultat').value = response.resultat;
+                
+                showFormPage();
+            }
+        }
+
+        // Copier une réponse
+        function copyResponse(id) {
+            const history = JSON.parse(localStorage.getItem('starHistory') || '[]');
+            const response = history.find(r => r.id === id);
+            
+            if (response) {
+                const textToCopy = `RÉPONSE STAR STRUCTURÉE
+
+🧩 SITUATION
+${response.situation}
+
+🎯 TÂCHE
+${response.tache}
+
+⚙️ ACTIONS
+${response.actions}
+
+⭐ RÉSULTAT
+${response.resultat}`;
+                
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    const notification = document.createElement('div');
+                    notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+                    notification.innerHTML = '📋 Réponse copiée !';
+                    document.body.appendChild(notification);
+                    
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 3000);
+                });
+            }
+        }
+
+        // Vider l'historique
+        function clearHistory() {
+            if (confirm('Êtes-vous sûr de vouloir supprimer tout l\'historique ?')) {
+                localStorage.removeItem('starHistory');
+                loadHistory();
+            }
+        }
+
+        // Copier au presse-papier
+        function copyToClipboard() {
+            const textToCopy = `RÉPONSE STAR STRUCTURÉE
+
+🧩 SITUATION
+${currentData.situation}
+
+🎯 TÂCHE
+${currentData.tache}
+
+⚙️ ACTIONS
+${currentData.actions}
+
+⭐ RÉSULTAT
+${currentData.resultat}`;
+
+            navigator.clipboard.writeText(textToCopy).then(function() {
+                // Afficher la notification
+                const notification = document.getElementById('copy-notification');
+                notification.style.display = 'block';
+                
+                // Masquer la notification après 3 secondes
+                setTimeout(function() {
+                    notification.style.display = 'none';
+                }, 3000);
+            }).catch(function(err) {
+                // Fallback pour les navigateurs plus anciens
+                const textArea = document.createElement('textarea');
+                textArea.value = textToCopy;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                alert('Réponse copiée dans le presse-papier !');
+            });
+        }
+
+        // Vider le formulaire
+        function clearForm() {
+            document.getElementById('situation').value = '';
+            document.getElementById('tache').value = '';
+            document.getElementById('actions').value = '';
+            document.getElementById('resultat').value = '';
+            
+            // Masquer tous les exemples
+            document.querySelectorAll('.example-box').forEach(box => {
+                box.classList.remove('show');
+            });
+            
+            currentData = {
+                situation: '',
+                tache: '',
+                actions: '',
+                resultat: ''
+            };
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            showHomePage();
+        });
+    </script>
+</body>
+</html>
